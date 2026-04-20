@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "total_revenue_cr": 1247.3,
+    "revenue_target_cr": 1250.0,
+    "achievement_pct": 99.8,
+    "open_orders": 143,
+    "pending_invoices": 28,
+    "blocked_invoices": 7,
+    "total_vendors": 312,
+    "active_vendors": 198,
+    "total_customers": 87,
+    "active_customers": 64,
+    "dso_days": 42,
+    "dpo_days": 38,
+    "po_cycle_time_days": 4.2,
+    "gr_iv_variance_pct": 1.1
+  },
+  "revenue_monthly": {
+    "labels": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    "IT_Services": [82, 91, 88, 95, 103, 99, 108, 112, 105, 118, 124, 122],
+    "Software_Products": [21, 24, 19, 28, 31, 26, 35, 33, 29, 38, 41, 38],
+    "target": [95, 95, 95, 100, 100, 100, 105, 105, 105, 110, 110, 110]
+  },
+  "spend_by_category": {
+    "labels": ["IT Hardware", "Software Licences", "Cloud & SaaS", "Professional Services", "Office & Facilities", "Travel & Logistics"],
+    "values": [234, 187, 156, 98, 43, 31],
+    "colors": ["#1565C0","#0288D1","#00838F","#2E7D32","#F9A825","#E65100"]
+  },
+  "revenue_by_channel": {
+    "labels": ["Direct Enterprise (DC)", "Indirect / Partner (IN)"],
+    "values": [876, 371],
+    "colors": ["#1565C0", "#0288D1"]
+  },
+  "revenue_by_division": {
+    "labels": ["IT Services (IT)", "Software Products (SP)"],
+    "values": [1047, 200],
+    "colors": ["#0A2342", "#F9A825"]
+  },
+  "vendor_performance": [
+    {"vendor": "Dell India Ltd.",         "id": "V10001", "spend_l": 8420, "on_time_pct": 94, "price_dev_pct": 0.8,  "invoices": 34, "blocked": 1},
+    {"vendor": "Lenovo India Pvt. Ltd.",  "id": "V10002", "spend_l": 6100, "on_time_pct": 97, "price_dev_pct": 0.3,  "invoices": 28, "blocked": 0},
+    {"vendor": "Microsoft India Pvt.",    "id": "V10003", "spend_l": 5870, "on_time_pct": 99, "price_dev_pct": 0.0,  "invoices": 12, "blocked": 0},
+    {"vendor": "AWS India (Amz.)",        "id": "V10004", "spend_l": 4930, "on_time_pct": 99, "price_dev_pct": 0.1,  "invoices": 12, "blocked": 0},
+    {"vendor": "HP India Ltd.",           "id": "V10005", "spend_l": 3210, "on_time_pct": 88, "price_dev_pct": 2.1,  "invoices": 18, "blocked": 3},
+    {"vendor": "Adobe Systems India",     "id": "V10006", "spend_l": 2840, "on_time_pct": 100,"price_dev_pct": 0.0,  "invoices": 4,  "blocked": 0},
+    {"vendor": "Cisco Systems India",     "id": "V10007", "spend_l": 1960, "on_time_pct": 91, "price_dev_pct": 1.4,  "invoices": 9,  "blocked": 1}
+  ],
+  "top_customers": [
+    {"name": "HDFC Bank Ltd.",            "id": "C10001", "sales_area": "NBSO/DC/IT", "revenue_cr": 87.4,  "open_orders": 3, "credit_limit_cr": 100, "outstanding_cr": 42.1},
+    {"name": "TCS Ltd.",                  "id": "C10002", "sales_area": "NBSO/DC/SP", "revenue_cr": 74.2,  "open_orders": 2, "credit_limit_cr": 80,  "outstanding_cr": 31.5},
+    {"name": "Infosys Ltd.",              "id": "C10003", "sales_area": "NBSO/DC/IT", "revenue_cr": 68.9,  "open_orders": 5, "credit_limit_cr": 75,  "outstanding_cr": 28.4},
+    {"name": "Wipro Ltd.",                "id": "C10004", "sales_area": "NBSO/DC/IT", "revenue_cr": 61.3,  "open_orders": 1, "credit_limit_cr": 70,  "outstanding_cr": 19.8},
+    {"name": "ICICI Bank Ltd.",           "id": "C10005", "sales_area": "NBSO/DC/SP", "revenue_cr": 54.7,  "open_orders": 4, "credit_limit_cr": 60,  "outstanding_cr": 38.2},
+    {"name": "Reliance Industries",       "id": "C10006", "sales_area": "NBSO/IN/IT", "revenue_cr": 49.1,  "open_orders": 2, "credit_limit_cr": 55,  "outstanding_cr": 22.6}
+  ],
+  "inventory_kpis": {
+    "total_stock_value_cr": 18.4,
+    "slow_moving_pct": 6.2,
+    "avg_gr_cycle_days": 1.8,
+    "stockout_risks": 4,
+    "storage_locations": {
+      "NB10-IT": {"utilisation_pct": 72, "stock_value_l": 1240},
+      "NB10-OF": {"utilisation_pct": 45, "stock_value_l": 83},
+      "NB20-ST": {"utilisation_pct": 58, "stock_value_l": 317}
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}SPRO Tracker — NovaBridge{% endblock %}
+{% block breadcrumb %}SPRO Configuration Tracker{% endblock %}
+{% block page_title %}SPRO Configuration Tracker{% endblock %}
+{% block page_subtitle %}All IMG customisation steps across FI · MM · SD — {{ steps|length }} total steps{% endblock %}
+
+{% block header_actions %}
+<div class="module-tabs">
+  <button class="mod-tab active-all" data-filter="ALL" onclick="filterSpro('ALL')">All ({{ steps|length }})</button>
+  <button class="mod-tab" data-filter="FI" onclick="filterSpro('FI')">FI ({{ fi_count }})</button>
+  <button class="mod-tab" data-filter="MM" onclick="filterSpro('MM')">MM ({{ mm_count }})</button>
+  <button class="mod-tab" data-filter="SD" onclick="filterSpro('SD')">SD ({{ sd_count }})</button>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Progress summary -->
+<div class="col-3" style="margin-bottom:20px;">
+  {% set modules = [
+    ("FI", "Financial Accounting", "#1565C0", fi_count, "badge-fi"),
+    ("MM", "Materials Management", "#2E7D32", mm_count, "badge-mm"),
+    ("SD", "Sales & Distribution",  "#E65100", sd_count, "badge-sd"),
+  ] %}
+  {% for mod, name, color, count, badge in modules %}
+  <div class="card" style="border-top:4px solid {{ color }}">
+    <div class="card-header">
+      <span class="card-title">{{ mod }} — {{ name }}</span>
+      <span class="card-badge {{ badge }}">{{ count }} steps</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" style="width:100%;background:{{ color }};"></div>
+    </div>
+    <div style="font-size:12px;color:#546E7A;margin-top:6px;">
+      All {{ count }} steps documented &amp; ready for implementation
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- All SPRO step cards -->
+{% for step in steps %}
+<div class="spro-card {{ step.module|lower }}-card" data-module="{{ step.module }}">
+  <div class="spro-header">
+    <span class="spro-num">{{ step.step }}</span>
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="spro-title">{{ step.title }}</div>
+        <span class="tag tag-{{ step.module|lower }}">{{ step.module }}</span>
+        <span class="tcode-tag">{{ step.tcode }}</span>
+        <span class="tag tag-done">✓ Documented</span>
+      </div>
+      <div class="spro-path">📂 {{ step.menu_path }}</div>
+    </div>
+  </div>
+  <div class="spro-body">{{ step.description }}</div>
+  <ul class="spro-steps">
+    {% for sub in step.sub_steps %}
+    <li>{{ sub }}</li>
+    {% endfor %}
+  </ul>
+  <div class="spro-output">✅ Expected Output: {{ step.output }}</div>
+  {% if step.depends_on %}
+  <div style="margin-top:8px;font-size:11px;color:#90A4AE;">
+    🔗 Depends on:
+    {% for dep in step.depends_on %}
+    <span class="code-tag" style="font-size:10px;">{{ dep }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}

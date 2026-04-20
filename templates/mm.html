@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}MM Module — NovaBridge{% endblock %}
+{% block breadcrumb %}MM — Materials Management{% endblock %}
+{% block page_title %}MM — Materials Management{% endblock %}
+{% block page_subtitle %}Plants, Storage Locations, Purchasing Organisation &amp; SPRO steps{% endblock %}
+
+{% block content %}
+
+<!-- Plants -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🏭 Plants</span>
+    <span class="card-badge badge-mm">{{ mm.plants|length }} Plants</span>
+  </div>
+  <div class="col-2">
+    {% for plant in mm.plants %}
+    <div style="border:1px solid #C8E6C9;border-radius:8px;padding:16px;background:#F9FFF9;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:22px;font-weight:900;color:#2E7D32;">{{ plant.id }}</span>
+        <span class="tag tag-done">Active</span>
+      </div>
+      <div class="detail-row"><span class="detail-key">Name</span><span class="detail-val">{{ plant.name }}</span></div>
+      <div class="detail-row"><span class="detail-key">City / State</span><span class="detail-val">{{ plant.city }}, {{ plant.state }}</span></div>
+      <div class="detail-row"><span class="detail-key">Company Code</span><span class="detail-val"><span class="code-tag">{{ plant.company_code }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">Valuation Area</span><span class="detail-val"><span class="code-tag">{{ plant.valuation_area }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">MRP Controller</span><span class="detail-val"><span class="code-tag">{{ plant.mrp_controller }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">Factory Calendar</span><span class="detail-val">{{ plant.factory_calendar }} (Indian Holidays)</span></div>
+      <div class="detail-row"><span class="detail-key">Address</span><span class="detail-val" style="font-size:12px;">{{ plant.address }}</span></div>
+      <div style="margin-top:10px;font-size:12px;color:#546E7A;">{{ plant.description }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Storage Locations & Warehouses -->
+<div class="col-2">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📦 Storage Locations</span>
+      <span class="card-badge badge-mm">{{ mm.storage_locations|length }} Locations</span>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Stor. Loc.</th><th>Plant</th><th>WH</th><th>Name &amp; Material Types</th></tr></thead>
+      <tbody>
+      {% for sl in mm.storage_locations %}
+      <tr>
+        <td><span class="code-tag">{{ sl.id }}</span></td>
+        <td><span class="code-tag">{{ sl.plant }}</span></td>
+        <td><span class="tcode-tag">{{ sl.warehouse }}</span></td>
+        <td>
+          <div style="font-weight:600;font-size:12px;">{{ sl.name }}</div>
+          <div style="font-size:11px;color:#546E7A;">{{ sl.material_types }}</div>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🏗️ Warehouse Numbers</span>
+    </div>
+    {% for wh in mm.warehouses %}
+    <div style="padding:14px;border:1px solid #C8E6C9;border-radius:8px;margin-bottom:10px;background:#F9FFF9;">
+      <div style="display:flex;justify-content:space-between;">
+        <span class="code-tag" style="font-size:16px;padding:4px 12px;">{{ wh.id }}</span>
+        <span style="font-size:12px;color:#2E7D32;font-weight:600;">Plant: {{ wh.plant }}</span>
+      </div>
+      <div style="margin-top:8px;font-weight:600;">{{ wh.name }}</div>
+      <div style="font-size:12px;color:#546E7A;">{{ wh.storage_types }} Storage Types configured</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Purchasing Organisation -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🤝 Purchasing Organisation &amp; Groups</span>
+    <span class="card-badge badge-mm">{{ mm.purchasing_org.id }}</span>
+  </div>
+  <div class="col-2">
+    <div>
+      <div style="padding:14px;border:2px solid #2E7D32;border-radius:8px;background:#E8F5E9;margin-bottom:14px;">
+        <div style="font-size:20px;font-weight:900;color:#2E7D32;">{{ mm.purchasing_org.id }}</div>
+        <div style="font-weight:600;margin-top:4px;">{{ mm.purchasing_org.name }}</div>
+        <div class="detail-row" style="margin-top:8px;"><span class="detail-key">Company Code</span><span class="detail-val"><span class="code-tag">{{ mm.purchasing_org.company_code }}</span></span></div>
+        <div class="detail-row"><span class="detail-key">Plants Served</span><span class="detail-val">{% for p in mm.purchasing_org.plants %}<span class="code-tag">{{ p }}</span> {% endfor %}</span></div>
+        <div class="detail-row"><span class="detail-key">Type</span><span class="detail-val">{{ mm.purchasing_org.type }}</span></div>
+      </div>
+    </div>
+    <div>
+      {% for pg in mm.purchasing_groups %}
+      <div style="padding:12px;border:1px solid #C8E6C9;border-radius:8px;margin-bottom:10px;background:#F9FFF9;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span class="code-tag">{{ pg.id }}</span>
+          <span style="font-size:12px;color:#546E7A;">{{ pg.responsible }}</span>
+        </div>
+        <div style="font-weight:600;font-size:13px;">{{ pg.name }}</div>
+        <div style="font-size:12px;color:#546E7A;margin-top:4px;"><b>Categories:</b> {{ pg.categories }}</div>
+        <div style="font-size:12px;color:#546E7A;"><b>Vendors:</b> {{ pg.typical_vendors }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- SPRO Steps -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">⚙️ MM SPRO Customisation Steps</span>
+    <span class="card-badge badge-mm">{{ steps|length }} Steps</span>
+  </div>
+  {% for step in steps %}
+  <div class="spro-card mm-card" style="margin-bottom:12px;">
+    <div class="spro-header">
+      <span class="spro-num">{{ step.step }}</span>
+      <div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div class="spro-title">{{ step.title }}</div>
+          <span class="tcode-tag">{{ step.tcode }}</span>
+        </div>
+        <div class="spro-path">📂 {{ step.menu_path }}</div>
+      </div>
+    </div>
+    <div class="spro-body">{{ step.description }}</div>
+    <ul class="spro-steps">{% for s in step.sub_steps %}<li>{{ s }}</li>{% endfor %}</ul>
+    <div class="spro-output">✅ {{ step.output }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

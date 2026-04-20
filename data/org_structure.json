@@ -1,0 +1,155 @@
+{
+  "company": {
+    "id": "NBTG",
+    "name": "NovaBridge Technologies Group",
+    "type": "Group Consolidation Entity",
+    "country": "India",
+    "currency": "INR",
+    "description": "Top-level group entity used for consolidated financial statements across all legal entities."
+  },
+  "fi": {
+    "company_codes": [
+      {
+        "id": "NB01",
+        "name": "NovaBridge Technologies Pvt. Ltd. — Bengaluru",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "country": "IN",
+        "currency": "INR",
+        "language": "EN",
+        "coa": "NBCA",
+        "fiscal_year": "V3",
+        "posting_period": "NB-PP",
+        "credit_control": "NB-CCA",
+        "gstin": "29AABCN1234F1Z5",
+        "description": "Primary legal entity. Handles all statutory reporting, payroll, and enterprise client billing."
+      },
+      {
+        "id": "NB02",
+        "name": "NovaBridge Technologies Pvt. Ltd. — Mumbai",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "country": "IN",
+        "currency": "INR",
+        "language": "EN",
+        "coa": "NBCA",
+        "fiscal_year": "V3",
+        "posting_period": "NB-PP",
+        "credit_control": "NB-CCA",
+        "gstin": "27AABCN1234F1Z7",
+        "description": "Branch entity for the Western India operations. Consolidates into NBTG."
+      }
+    ],
+    "chart_of_accounts": {
+      "id": "NBCA",
+      "name": "NovaBridge Operating Chart of Accounts",
+      "length": 6,
+      "language": "EN",
+      "account_groups": [
+        {"id": "NBAL", "range": "100000–199999", "type": "Balance Sheet", "examples": "Bank, Receivables, Payables, Fixed Assets"},
+        {"id": "NREV", "range": "200000–299999", "type": "Revenue", "examples": "IT Services Revenue, Software License Revenue"},
+        {"id": "NCOS", "range": "300000–399999", "type": "Cost of Sales", "examples": "Direct Project Costs, Software COGS"},
+        {"id": "NOPX", "range": "400000–499999", "type": "Operating Expense", "examples": "Salaries, Rent, Travel, Marketing"},
+        {"id": "NFIN", "range": "500000–599999", "type": "Finance", "examples": "Interest Income/Expense, Forex Gain/Loss"},
+        {"id": "NTAX", "range": "600000–699999", "type": "Tax Accounts", "examples": "CGST, SGST, IGST, TDS Payable/Receivable"}
+      ]
+    },
+    "fiscal_year_variant": {"id": "V3", "desc": "April to March (Indian FY)", "periods": 12, "special_periods": 4},
+    "posting_period_variant": {"id": "NB-PP", "desc": "NovaBridge Posting Period Control"},
+    "credit_control_area": {"id": "NB-CCA", "desc": "NovaBridge Credit Control", "currency": "INR", "update_group": "000012"},
+    "business_areas": [
+      {"id": "NBIT", "name": "IT Services Business Area", "description": "Revenue and cost tracking for IT managed services, consulting, and staffing."},
+      {"id": "NBSP", "name": "Software Products Business Area", "description": "Revenue and cost tracking for SaaS licences, on-premise software, and maintenance subscriptions."}
+    ]
+  },
+  "mm": {
+    "plants": [
+      {
+        "id": "NB10",
+        "name": "NovaBridge Bengaluru Plant",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "company_code": "NB01",
+        "factory_calendar": "IN",
+        "mrp_controller": "MRP-BLR",
+        "valuation_area": "NB10",
+        "address": "NovaBridge Techpark, Whitefield, Bengaluru 560066",
+        "description": "Main IT asset procurement hub, central warehouse, and primary distribution point."
+      },
+      {
+        "id": "NB20",
+        "name": "NovaBridge Mumbai Plant",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "company_code": "NB01",
+        "factory_calendar": "IN",
+        "mrp_controller": "MRP-BOM",
+        "valuation_area": "NB20",
+        "address": "NovaBridge House, BKC, Mumbai 400051",
+        "description": "Regional warehouse and distribution centre for Western India operations."
+      }
+    ],
+    "storage_locations": [
+      {"id": "NB10-IT", "plant": "NB10", "warehouse": "WH01", "name": "IT Equipment Store — Bengaluru", "material_types": "HIBE (IT Assets), NLAG (Non-stock)"},
+      {"id": "NB10-OF", "plant": "NB10", "warehouse": "WH01", "name": "Office Supplies Store — Bengaluru", "material_types": "VERP, ROH (Consumables)"},
+      {"id": "NB10-QI", "plant": "NB10", "warehouse": "WH01", "name": "QI Hold Area — Bengaluru", "material_types": "Blocked stock pending QA"},
+      {"id": "NB20-ST", "plant": "NB20", "warehouse": "WH02", "name": "Mumbai General Storage", "material_types": "All material types"}
+    ],
+    "warehouses": [
+      {"id": "WH01", "plant": "NB10", "name": "Bengaluru Central Warehouse", "storage_types": 3},
+      {"id": "WH02", "plant": "NB20", "name": "Mumbai Regional Warehouse", "storage_types": 2}
+    ],
+    "purchasing_org": {
+      "id": "NBPO",
+      "name": "NovaBridge Central Purchasing Organisation",
+      "company_code": "NB01",
+      "plants": ["NB10", "NB20"],
+      "type": "Standard (Central)"
+    },
+    "purchasing_groups": [
+      {"id": "NB-PG1", "name": "IT Hardware & Software", "responsible": "Priya Sharma", "categories": "Laptops, Servers, Licences, Cloud Subscriptions", "typical_vendors": "Dell, Lenovo, Microsoft, AWS, Adobe"},
+      {"id": "NB-PG2", "name": "Facilities & MRO", "responsible": "Ramesh Kumar", "categories": "Office Supplies, Furniture, Maintenance Items", "typical_vendors": "Staples, Amazon Business, Local Vendors"},
+      {"id": "NB-PG3", "name": "Professional Services", "responsible": "Anita Rao", "categories": "Consulting, Subcontracting, Training Services", "typical_vendors": "Freelancers, Consulting Firms, Training Cos"}
+    ]
+  },
+  "sd": {
+    "sales_orgs": [
+      {
+        "id": "NBSO",
+        "name": "NovaBridge Pan-India Sales Organisation",
+        "company_code": "NB01",
+        "currency": "INR",
+        "credit_control": "NB-CCA",
+        "calendar": "IN",
+        "description": "Single pan-India sales org covering all client segments and geographies."
+      }
+    ],
+    "distribution_channels": [
+      {"id": "DC", "name": "Direct Enterprise", "description": "Direct sales to large enterprise clients with dedicated account managers and SLAs."},
+      {"id": "IN", "name": "Indirect / Partner", "description": "Sales via resellers, VARs, and system integrators with partner margin structure."}
+    ],
+    "divisions": [
+      {"id": "IT", "name": "IT Services", "description": "Managed services, consulting, staffing, and support contracts."},
+      {"id": "SP", "name": "Software Products", "description": "SaaS licences, on-premise software, and maintenance subscriptions."}
+    ],
+    "sales_areas": [
+      {"id": "NBSO/DC/IT", "sales_org": "NBSO", "channel": "DC", "division": "IT", "primary": true, "description": "Primary area — direct IT services to enterprise clients."},
+      {"id": "NBSO/DC/SP", "sales_org": "NBSO", "channel": "DC", "division": "SP", "primary": false, "description": "Direct software product and licence sales."},
+      {"id": "NBSO/IN/IT", "sales_org": "NBSO", "channel": "IN", "division": "IT", "primary": false, "description": "Partner-led IT staffing and project delivery."},
+      {"id": "NBSO/IN/SP", "sales_org": "NBSO", "channel": "IN", "division": "SP", "primary": false, "description": "Reseller channel for software product distribution."}
+    ],
+    "sales_offices": [
+      {"id": "SO-BLR", "city": "Bengaluru", "state": "KA", "head": "Vikram Nair"},
+      {"id": "SO-BOM", "city": "Mumbai",    "state": "MH", "head": "Sonal Mehta"},
+      {"id": "SO-HYD", "city": "Hyderabad", "state": "TS", "head": "Charan Reddy"},
+      {"id": "SO-DEL", "city": "Delhi NCR", "state": "DL", "head": "Neha Gupta"}
+    ],
+    "sales_groups": [
+      {"id": "SG-ENT", "office": "SO-BLR", "name": "Enterprise Accounts", "segment": ">INR 1 Crore", "deal_size": "1–10 Cr"},
+      {"id": "SG-MID", "office": "SO-BLR", "name": "Mid-Market",           "segment": "10L–1 Cr",     "deal_size": "10L–1 Cr"},
+      {"id": "SG-ENT", "office": "SO-BOM", "name": "BFSI Enterprise",      "segment": "BFSI sector",  "deal_size": "2–20 Cr"},
+      {"id": "SG-SMB", "office": "SO-HYD", "name": "SMB & Startups",       "segment": "<10 Lakh",     "deal_size": "1L–10L"},
+      {"id": "SG-GOV", "office": "SO-DEL", "name": "Government & PSU",     "segment": "Public sector","deal_size": "50L–5 Cr"}
+    ]
+  }
+}

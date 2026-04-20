@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}FI Module — NovaBridge{% endblock %}
+{% block breadcrumb %}FI — Financial Accounting{% endblock %}
+{% block page_title %}FI — Financial Accounting{% endblock %}
+{% block page_subtitle %}Sub-organisations, Chart of Accounts, and SPRO configuration steps{% endblock %}
+
+{% block content %}
+
+<!-- Company Codes -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">💼 Company Codes</span>
+    <span class="card-badge badge-fi">FI Sub-Org</span>
+  </div>
+  <div class="col-2">
+    {% for cc in fi.company_codes %}
+    <div style="border:1px solid #BBDEFB;border-radius:8px;padding:16px;background:#F5F9FF;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:22px;font-weight:900;color:#1565C0;">{{ cc.id }}</span>
+        <span class="tag tag-done">Active</span>
+      </div>
+      <div class="detail-row"><span class="detail-key">Name</span><span class="detail-val">{{ cc.name }}</span></div>
+      <div class="detail-row"><span class="detail-key">City / State</span><span class="detail-val">{{ cc.city }}, {{ cc.state }}</span></div>
+      <div class="detail-row"><span class="detail-key">Currency</span><span class="detail-val">{{ cc.currency }}</span></div>
+      <div class="detail-row"><span class="detail-key">Chart of Accounts</span><span class="detail-val"><span class="code-tag">{{ cc.coa }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">Fiscal Year Variant</span><span class="detail-val"><span class="code-tag">{{ cc.fiscal_year }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">Posting Period</span><span class="detail-val"><span class="code-tag">{{ cc.posting_period }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">Credit Control</span><span class="detail-val"><span class="code-tag">{{ cc.credit_control }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">GSTIN</span><span class="detail-val" style="font-family:monospace;">{{ cc.gstin }}</span></div>
+      <div style="margin-top:10px;font-size:12px;color:#546E7A;">{{ cc.description }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Chart of Accounts -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">📋 Chart of Accounts — {{ fi.chart_of_accounts.id }}</span>
+    <span class="card-badge badge-fi">{{ fi.chart_of_accounts.account_groups|length }} Account Groups</span>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Group ID</th><th>Range</th><th>Type</th><th>Examples</th></tr></thead>
+    <tbody>
+    {% for grp in fi.chart_of_accounts.account_groups %}
+    <tr>
+      <td><span class="code-tag">{{ grp.id }}</span></td>
+      <td style="font-family:monospace;">{{ grp.range }}</td>
+      <td>{{ grp.type }}</td>
+      <td style="font-size:12px;color:#546E7A;">{{ grp.examples }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Other FI Objects -->
+<div class="col-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">📅 Fiscal Year &amp; Period Control</span></div>
+    <div class="detail-row"><span class="detail-key">Fiscal Year Variant</span><span class="detail-val"><span class="code-tag">{{ fi.fiscal_year_variant.id }}</span> — {{ fi.fiscal_year_variant.desc }}</span></div>
+    <div class="detail-row"><span class="detail-key">Regular Periods</span><span class="detail-val">{{ fi.fiscal_year_variant.periods }} (Apr–Mar)</span></div>
+    <div class="detail-row"><span class="detail-key">Special Periods</span><span class="detail-val">{{ fi.fiscal_year_variant.special_periods }} (for year-end)</span></div>
+    <div class="detail-row"><span class="detail-key">Posting Period Variant</span><span class="detail-val"><span class="code-tag">{{ fi.posting_period_variant.id }}</span></span></div>
+    <div class="detail-row"><span class="detail-key">Description</span><span class="detail-val">{{ fi.posting_period_variant.desc }}</span></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">💳 Credit Control &amp; Business Areas</span></div>
+    <div class="detail-row"><span class="detail-key">Credit Control Area</span><span class="detail-val"><span class="code-tag">{{ fi.credit_control_area.id }}</span></span></div>
+    <div class="detail-row"><span class="detail-key">Currency</span><span class="detail-val">{{ fi.credit_control_area.currency }}</span></div>
+    <div class="detail-row"><span class="detail-key">Update Group</span><span class="detail-val">{{ fi.credit_control_area.update_group }}</span></div>
+    <div style="margin-top:12px;margin-bottom:6px;font-weight:700;color:#0A2342;font-size:13px;">Business Areas</div>
+    {% for ba in fi.business_areas %}
+    <div style="padding:8px;background:#F5F9FF;border-radius:6px;margin-bottom:6px;border:1px solid #BBDEFB;">
+      <span class="code-tag">{{ ba.id }}</span>
+      <span style="font-weight:600;margin-left:8px;">{{ ba.name }}</span>
+      <div style="font-size:12px;color:#546E7A;margin-top:4px;">{{ ba.description }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- SPRO Steps -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">⚙️ FI SPRO Customisation Steps</span>
+    <span class="card-badge badge-fi">{{ steps|length }} Steps</span>
+  </div>
+  {% for step in steps %}
+  <div class="spro-card fi-card" style="margin-bottom:12px;">
+    <div class="spro-header">
+      <span class="spro-num">{{ step.step }}</span>
+      <div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div class="spro-title">{{ step.title }}</div>
+          <span class="tcode-tag">{{ step.tcode }}</span>
+        </div>
+        <div class="spro-path">📂 {{ step.menu_path }}</div>
+      </div>
+    </div>
+    <div class="spro-body">{{ step.description }}</div>
+    <ul class="spro-steps">{% for s in step.sub_steps %}<li>{{ s }}</li>{% endfor %}</ul>
+    <div class="spro-output">✅ {{ step.output }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

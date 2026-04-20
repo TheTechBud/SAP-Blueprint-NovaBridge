@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}SD Module — NovaBridge{% endblock %}
+{% block breadcrumb %}SD — Sales & Distribution{% endblock %}
+{% block page_title %}SD — Sales &amp; Distribution{% endblock %}
+{% block page_subtitle %}Sales Organisation, Distribution Channels, Divisions, Sales Areas &amp; SPRO steps{% endblock %}
+
+{% block content %}
+
+<!-- Sales Org -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🏢 Sales Organisation</span>
+    <span class="card-badge badge-sd">{{ sd.sales_orgs[0].id }}</span>
+  </div>
+  {% set so = sd.sales_orgs[0] %}
+  <div style="display:flex;gap:20px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:260px;border:2px solid #E65100;border-radius:8px;padding:16px;background:#FFF3E0;">
+      <div style="font-size:24px;font-weight:900;color:#E65100;margin-bottom:8px;">{{ so.id }}</div>
+      <div style="font-weight:600;margin-bottom:10px;">{{ so.name }}</div>
+      <div class="detail-row"><span class="detail-key">Company Code</span><span class="detail-val"><span class="code-tag">{{ so.company_code }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">Currency</span><span class="detail-val">{{ so.currency }}</span></div>
+      <div class="detail-row"><span class="detail-key">Credit Control</span><span class="detail-val"><span class="code-tag">{{ so.credit_control }}</span></span></div>
+      <div class="detail-row"><span class="detail-key">Calendar</span><span class="detail-val">{{ so.calendar }} (Indian)</span></div>
+    </div>
+    <div style="flex:2;min-width:300px;">
+      <p style="font-size:13px;color:#37474F;line-height:1.7;">{{ so.description }}</p>
+      <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="padding:10px;background:#F5F9FF;border-radius:6px;border:1px solid #BBDEFB;text-align:center;">
+          <div style="font-size:20px;font-weight:800;color:#0A2342;">{{ sd.sales_areas|length }}</div>
+          <div style="font-size:11px;color:#546E7A;">Sales Areas</div>
+        </div>
+        <div style="padding:10px;background:#F5F9FF;border-radius:6px;border:1px solid #BBDEFB;text-align:center;">
+          <div style="font-size:20px;font-weight:800;color:#0A2342;">{{ sd.sales_offices|length }}</div>
+          <div style="font-size:11px;color:#546E7A;">Sales Offices</div>
+        </div>
+        <div style="padding:10px;background:#F5F9FF;border-radius:6px;border:1px solid #BBDEFB;text-align:center;">
+          <div style="font-size:20px;font-weight:800;color:#0A2342;">{{ sd.distribution_channels|length }}</div>
+          <div style="font-size:11px;color:#546E7A;">Distrib. Channels</div>
+        </div>
+        <div style="padding:10px;background:#F5F9FF;border-radius:6px;border:1px solid #BBDEFB;text-align:center;">
+          <div style="font-size:20px;font-weight:800;color:#0A2342;">{{ sd.divisions|length }}</div>
+          <div style="font-size:11px;color:#546E7A;">Divisions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Channels & Divisions -->
+<div class="col-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">📡 Distribution Channels</span></div>
+    {% for ch in sd.distribution_channels %}
+    <div style="padding:14px;border:1px solid #FFE0B2;border-radius:8px;margin-bottom:10px;background:#FFF8F0;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <span style="font-size:20px;font-weight:900;color:#E65100;">{{ ch.id }}</span>
+        <span style="font-weight:600;">{{ ch.name }}</span>
+      </div>
+      <div style="font-size:12px;color:#546E7A;">{{ ch.description }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">🗂️ Divisions</span></div>
+    {% for div in sd.divisions %}
+    <div style="padding:14px;border:1px solid #FFE0B2;border-radius:8px;margin-bottom:10px;background:#FFF8F0;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <span style="font-size:20px;font-weight:900;color:#E65100;">{{ div.id }}</span>
+        <span style="font-weight:600;">{{ div.name }}</span>
+      </div>
+      <div style="font-size:12px;color:#546E7A;">{{ div.description }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Sales Areas -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🎯 Sales Areas (Sales Org × Channel × Division)</span>
+    <span class="card-badge badge-sd">{{ sd.sales_areas|length }} Sales Areas</span>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Sales Area ID</th><th>Sales Org</th><th>Channel</th><th>Division</th><th>Primary</th><th>Description</th></tr></thead>
+    <tbody>
+    {% for sa in sd.sales_areas %}
+    <tr>
+      <td><span class="code-tag" style="border-color:#FFB74D;color:#E65100;">{{ sa.id }}</span></td>
+      <td><span class="code-tag">{{ sa.sales_org }}</span></td>
+      <td><span class="code-tag">{{ sa.channel }}</span></td>
+      <td><span class="code-tag">{{ sa.division }}</span></td>
+      <td>{% if sa.primary %}<span class="tag tag-done">✓ Primary</span>{% else %}—{% endif %}</td>
+      <td style="font-size:12px;color:#546E7A;">{{ sa.description }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Sales Offices & Groups -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🏙️ Sales Offices &amp; Sales Groups</span>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Office</th><th>City</th><th>Office Head</th><th>Sales Groups &amp; Segments</th></tr></thead>
+    <tbody>
+    {% for office in sd.sales_offices %}
+    {% set groups = sd.sales_groups | selectattr("office", "eq", office.id) | list %}
+    <tr>
+      <td><span class="code-tag">{{ office.id }}</span></td>
+      <td><b>{{ office.city }}</b>, {{ office.state }}</td>
+      <td>{{ office.head }}</td>
+      <td>
+        {% for grp in groups %}
+        <div style="padding:4px 0;border-bottom:1px dashed #EEF4FB;font-size:12px;">
+          <span class="tcode-tag">{{ grp.id }}</span>
+          <b>{{ grp.name }}</b> — {{ grp.segment }}
+          <span style="color:#546E7A;">({{ grp.deal_size }})</span>
+        </div>
+        {% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- SPRO Steps -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">⚙️ SD SPRO Customisation Steps</span>
+    <span class="card-badge badge-sd">{{ steps|length }} Steps</span>
+  </div>
+  {% for step in steps %}
+  <div class="spro-card sd-card" style="margin-bottom:12px;">
+    <div class="spro-header">
+      <span class="spro-num">{{ step.step }}</span>
+      <div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div class="spro-title">{{ step.title }}</div>
+          <span class="tcode-tag">{{ step.tcode }}</span>
+        </div>
+        <div class="spro-path">📂 {{ step.menu_path }}</div>
+      </div>
+    </div>
+    <div class="spro-body">{{ step.description }}</div>
+    <ul class="spro-steps">{% for s in step.sub_steps %}<li>{{ s }}</li>{% endfor %}</ul>
+    <div class="spro-output">✅ {{ step.output }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

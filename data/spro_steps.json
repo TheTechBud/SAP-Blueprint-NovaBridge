@@ -1,0 +1,349 @@
+{
+  "fi": [
+    {
+      "id": "FI-01",
+      "step": 1,
+      "title": "Define Company (Group Entity)",
+      "tcode": "OX15",
+      "module": "FI",
+      "menu_path": "SPRO > Enterprise Structure > Definition > Financial Accounting > Define Company",
+      "description": "Create the group-level company NBTG used for consolidation reporting across both Indian company codes.",
+      "sub_steps": [
+        "Enter Company ID: NBTG, Name: NovaBridge Technologies Group",
+        "Set Country: IN, Currency: INR, Language: EN",
+        "Save — this becomes the consolidation reference for group financial statements"
+      ],
+      "output": "Company NBTG created in SAP client",
+      "depends_on": []
+    },
+    {
+      "id": "FI-02",
+      "step": 2,
+      "title": "Create Company Codes NB01 & NB02",
+      "tcode": "OX02",
+      "module": "FI",
+      "menu_path": "SPRO > Enterprise Structure > Definition > FI > Edit, Copy, Delete, Check Company Code",
+      "description": "Create two company codes representing the Bengaluru head office and Mumbai branch of NovaBridge.",
+      "sub_steps": [
+        "Enter Company Code NB01, Name, City: Bengaluru, Country: IN, Currency: INR",
+        "Enter address details: NovaBridge Techpark, Whitefield, Bengaluru 560066, Region: KA",
+        "Repeat for NB02 with Mumbai address (BKC, Mumbai 400051, Region: MH)",
+        "Assign both company codes to Company NBTG via the sub-assignment menu"
+      ],
+      "output": "Company codes NB01 and NB02 created and linked to NBTG",
+      "depends_on": ["FI-01"]
+    },
+    {
+      "id": "FI-03",
+      "step": 3,
+      "title": "Define Chart of Accounts (NBCA)",
+      "tcode": "OB13",
+      "module": "FI",
+      "menu_path": "SPRO > FI (New) > GL Accounting > Master Data > G/L Accounts > Preparations > Edit CoA List",
+      "description": "Define the operating chart of accounts NBCA with 6-digit account numbering, aligned to Indian accounting standards.",
+      "sub_steps": [
+        "Enter CoA ID: NBCA, Description: NovaBridge Operating Chart of Accounts",
+        "Set Maintenance Language: EN, Account Number Length: 6",
+        "Set Controlling Integration for automatic CO account assignment",
+        "Define Account Groups via OBD4: NBAL (Balance Sheet), NREV (Revenue), NCOS (COGS), NOPX (Expenses), NFIN (Finance), NTAX (Tax)"
+      ],
+      "output": "CoA NBCA with 6 account groups active in system",
+      "depends_on": ["FI-02"]
+    },
+    {
+      "id": "FI-04",
+      "step": 4,
+      "title": "Assign CoA & Configure Fiscal Year Variant V3",
+      "tcode": "OB37 / OB29",
+      "module": "FI",
+      "menu_path": "SPRO > FI (New) > GL Accounting > GL Accounts > Assign CoA to Company Code / Fiscal Year Variant",
+      "description": "Assign NBCA to both company codes and configure the April–March Indian fiscal year with 12 regular + 4 special posting periods.",
+      "sub_steps": [
+        "OB62: Assign Chart of Accounts NBCA to Company Code NB01 and NB02",
+        "OB29: Verify Fiscal Year Variant V3 (April–March, Non-calendar year)",
+        "Confirm Period 1 = April, Period 12 = March with correct date ranges",
+        "OB37: Assign Fiscal Year Variant V3 to NB01 and NB02"
+      ],
+      "output": "Both company codes using NBCA and V3 fiscal year",
+      "depends_on": ["FI-03"]
+    },
+    {
+      "id": "FI-05",
+      "step": 5,
+      "title": "Create & Assign Posting Period Variant NB-PP",
+      "tcode": "OBBO / OBB8",
+      "module": "FI",
+      "menu_path": "SPRO > FI (New) > Global Settings > Document > Posting Periods > Define Variants for Open Posting Periods",
+      "description": "Create posting period variant NB-PP that controls which periods remain open or closed for each account type in NovaBridge company codes.",
+      "sub_steps": [
+        "OBBO: Create Variant NB-PP — NovaBridge Posting Period Control",
+        "OBB8: Assign NB-PP to company codes NB01 and NB02",
+        "Define open account type rules: A (Assets), D (Customers), K (Vendors), S (GL)",
+        "Finance team will use OB52 monthly to open/close periods during month-end"
+      ],
+      "output": "NB-PP assigned; period control active for both company codes",
+      "depends_on": ["FI-04"]
+    },
+    {
+      "id": "FI-06",
+      "step": 6,
+      "title": "Define Credit Control Area NB-CCA",
+      "tcode": "OB45",
+      "module": "FI",
+      "menu_path": "SPRO > FI (New) > Accounts Receivable > Credit Management > Credit Control Account > Define Credit Control Area",
+      "description": "Create credit control area NB-CCA to manage customer credit limits and automatic credit checks on SD sales orders.",
+      "sub_steps": [
+        "Create NB-CCA, Currency: INR, Update Group: 000012 (order + delivery + billing update)",
+        "Set Category as Decentralised for flexibility per sales area",
+        "OB38: Assign NB-CCA to company codes NB01 and NB02",
+        "OVX8 (SD step): Assign NB-CCA to Sales Organisation NBSO"
+      ],
+      "output": "Credit control area active; auto credit checks enabled for SD orders",
+      "depends_on": ["FI-05"]
+    }
+  ],
+  "mm": [
+    {
+      "id": "MM-01",
+      "step": 1,
+      "title": "Create Plants NB10 & NB20",
+      "tcode": "OX10",
+      "module": "MM",
+      "menu_path": "SPRO > Enterprise Structure > Definition > Logistics — General > Define, copy, delete, check plant",
+      "description": "Define the two NovaBridge plants — Bengaluru (main hub) and Mumbai (regional warehouse) — with full address and calendar settings.",
+      "sub_steps": [
+        "Enter Plant NB10, Name: NovaBridge Bengaluru Plant, Country: IN, Language: EN",
+        "Address: NovaBridge Techpark, Whitefield, Bengaluru 560066, Region KA",
+        "Assign Factory Calendar: IN (Indian public holidays)",
+        "Repeat for NB20 with Mumbai address (BKC, Mumbai 400051, Region MH)"
+      ],
+      "output": "Plants NB10 and NB20 defined in enterprise structure",
+      "depends_on": ["FI-02"]
+    },
+    {
+      "id": "MM-02",
+      "step": 2,
+      "title": "Assign Plants to Company Code NB01",
+      "tcode": "OX18",
+      "module": "MM",
+      "menu_path": "SPRO > Enterprise Structure > Assignment > Logistics — General > Assign Plant to Company Code",
+      "description": "Link both plants to company code NB01 so all MM inventory and procurement postings flow into NovaBridge's primary accounting entity.",
+      "sub_steps": [
+        "Assign Plant NB10 to Company Code NB01",
+        "Assign Plant NB20 to Company Code NB01",
+        "Verify valuation area is set to Plant level (done during system installation, irreversible post go-live)"
+      ],
+      "output": "Both plants assigned to NB01; accounting integration active",
+      "depends_on": ["MM-01"]
+    },
+    {
+      "id": "MM-03",
+      "step": 3,
+      "title": "Define Storage Locations",
+      "tcode": "OX09",
+      "module": "MM",
+      "menu_path": "SPRO > Enterprise Structure > Definition > Materials Management > Maintain Storage Location",
+      "description": "Create all storage locations under each plant to enable physical segregation of stock by category.",
+      "sub_steps": [
+        "Under NB10: Create NB10-IT (IT Equipment Store), NB10-OF (Office Supplies), NB10-QI (QI Hold Area)",
+        "Under NB20: Create NB20-ST (Mumbai General Storage)",
+        "No further settings needed at this stage — stock tracking activates automatically post GR"
+      ],
+      "output": "4 storage locations created across 2 plants",
+      "depends_on": ["MM-02"]
+    },
+    {
+      "id": "MM-04",
+      "step": 4,
+      "title": "Create Purchasing Organisation NBPO",
+      "tcode": "OX08",
+      "module": "MM",
+      "menu_path": "SPRO > Enterprise Structure > Definition > Materials Management > Maintain Purchasing Organisation",
+      "description": "Define the central purchasing organisation NBPO responsible for all vendor negotiations and purchase contract management.",
+      "sub_steps": [
+        "Create NBPO, Description: NovaBridge Central Purchasing Organisation",
+        "Set as Standard Purchasing Organisation (not Reference)",
+        "OX01: Assign NBPO to Company Code NB01",
+        "OX17: Assign NBPO to Plants NB10 and NB20 (both plants can procure under NBPO)"
+      ],
+      "output": "NBPO active and assigned to both plants and NB01",
+      "depends_on": ["MM-02"]
+    },
+    {
+      "id": "MM-05",
+      "step": 5,
+      "title": "Create Purchasing Groups NB-PG1/PG2/PG3",
+      "tcode": "OME4",
+      "module": "MM",
+      "menu_path": "SPRO > Materials Management > Purchasing > Create Purchasing Groups",
+      "description": "Define the three buyer teams within the purchasing organisation, each responsible for specific procurement categories.",
+      "sub_steps": [
+        "NB-PG1: IT Hardware & Software — Buyer: Priya Sharma, Tel: +91-80-XXXX",
+        "NB-PG2: Facilities & MRO — Buyer: Ramesh Kumar",
+        "NB-PG3: Professional Services — Buyer: Anita Rao",
+        "Purchasing groups appear on PO header — mandatory field in ME21N"
+      ],
+      "output": "3 purchasing groups active under NBPO",
+      "depends_on": ["MM-04"]
+    },
+    {
+      "id": "MM-06",
+      "step": 6,
+      "title": "Configure Invoice Verification Tolerances",
+      "tcode": "OMR6",
+      "module": "MM",
+      "menu_path": "SPRO > MM > Logistics Invoice Verification > Incoming Invoice > Configure Vendor-Specific Tolerances",
+      "description": "Set tolerance limits so that invoices with small price or quantity variances post automatically, while large variances are blocked for review.",
+      "sub_steps": [
+        "Tolerance Key AN (Amount without order reference): +/- INR 500",
+        "Tolerance Key BD (Small differences — auto-clear): 0.5% of invoice value",
+        "Tolerance Key DQ (Quantity variance): 2% allowed before blocking",
+        "Tolerance Key PP (Price variance): 3% max before MIRO blocks the invoice",
+        "Assign tolerance settings to Company Code NB01 and NB02"
+      ],
+      "output": "Invoice verification tolerance rules active; auto-blocking configured",
+      "depends_on": ["MM-05"]
+    },
+    {
+      "id": "MM-07",
+      "step": 7,
+      "title": "Configure Automatic Account Determination (Material Ledger)",
+      "tcode": "OBYC",
+      "module": "MM",
+      "menu_path": "SPRO > MM > Valuation and Account Assignment > Account Determination > Configure Automatic Postings",
+      "description": "Map MM transaction keys to GL accounts so goods receipts, goods issues, and price differences post automatically to the correct accounts in FI.",
+      "sub_steps": [
+        "BSX (Inventory Posting): Assign GL 130000 (Raw Material / IT Asset Stock Account)",
+        "WRX (GR/IR Clearing Account): Assign GL 219100",
+        "PRD (Price Difference): Assign GL 380000",
+        "GBB/VAX (Goods Issue for Sales Order): Assign GL 310000 (Cost of Goods Sold)",
+        "Test via OMWB — Simulate Automatic Postings"
+      ],
+      "output": "All MM-FI integration postings routing to correct GL accounts",
+      "depends_on": ["FI-03", "MM-02"]
+    }
+  ],
+  "sd": [
+    {
+      "id": "SD-01",
+      "step": 1,
+      "title": "Create Sales Organisation NBSO",
+      "tcode": "OVX5",
+      "module": "SD",
+      "menu_path": "SPRO > Enterprise Structure > Definition > Sales and Distribution > Define, copy, delete, check Sales Organisation",
+      "description": "Define the pan-India sales organisation that will be the top-level SD unit for all customer-facing transactions.",
+      "sub_steps": [
+        "Enter Sales Org: NBSO, Description: NovaBridge Pan-India Sales Organisation",
+        "Currency: INR, Calendar: IN",
+        "Assign NBSO to Company Code NB01 — all customer invoices will post to NB01",
+        "Assign Credit Control Area NB-CCA to NBSO via OVX8"
+      ],
+      "output": "Sales Org NBSO active and linked to NB01 and NB-CCA",
+      "depends_on": ["FI-06"]
+    },
+    {
+      "id": "SD-02",
+      "step": 2,
+      "title": "Define Distribution Channels DC & IN",
+      "tcode": "OVX1",
+      "module": "SD",
+      "menu_path": "SPRO > Enterprise Structure > Definition > SD > Define Distribution Channel",
+      "description": "Create two distribution channels representing how NovaBridge's products and services reach end customers.",
+      "sub_steps": [
+        "Create DC (Direct Enterprise): for direct large-account sales with SLAs",
+        "Create IN (Indirect/Partner): for reseller and VAR-led sales",
+        "Assign both channels to Sales Organisation NBSO via OVX6",
+        "Set Common Distribution Channel if master data sharing between DC and IN is required"
+      ],
+      "output": "Two distribution channels defined and assigned to NBSO",
+      "depends_on": ["SD-01"]
+    },
+    {
+      "id": "SD-03",
+      "step": 3,
+      "title": "Define Divisions IT & SP",
+      "tcode": "OVX3",
+      "module": "SD",
+      "menu_path": "SPRO > Enterprise Structure > Definition > Logistics — General > Define Division",
+      "description": "Create product divisions to enable revenue and cost reporting at the business-line level within the Sales Organisation.",
+      "sub_steps": [
+        "Create Division IT: IT Services Division",
+        "Create Division SP: Software Products Division",
+        "Assign both divisions to Sales Organisation NBSO",
+        "Set up Division-relevant common distribution to allow cross-division orders when needed"
+      ],
+      "output": "Two divisions active under NBSO",
+      "depends_on": ["SD-01"]
+    },
+    {
+      "id": "SD-04",
+      "step": 4,
+      "title": "Create All Four Sales Areas",
+      "tcode": "OVXG",
+      "module": "SD",
+      "menu_path": "SPRO > Enterprise Structure > Assignment > Sales and Distribution > Set up Sales Area",
+      "description": "Create the four valid combinations of Sales Org + Distribution Channel + Division that form NovaBridge's Sales Areas.",
+      "sub_steps": [
+        "Create NBSO / DC / IT — Primary area for direct enterprise IT services (main revenue stream)",
+        "Create NBSO / DC / SP — Direct software licence sales",
+        "Create NBSO / IN / IT — Partner-led IT delivery",
+        "Create NBSO / IN / SP — Reseller software distribution",
+        "Verify all 4 areas are marked as valid — invalid combinations block sales order creation"
+      ],
+      "output": "4 Sales Areas active; all customer orders and pricing will reference these areas",
+      "depends_on": ["SD-02", "SD-03"]
+    },
+    {
+      "id": "SD-05",
+      "step": 5,
+      "title": "Define Sales Offices & Sales Groups",
+      "tcode": "OVX6 / OVX7",
+      "module": "SD",
+      "menu_path": "SPRO > SD > Master Data > Define Sales Offices / Define Sales Groups",
+      "description": "Create city-wise sales offices and account segment groups for territory-based pipeline and revenue reporting.",
+      "sub_steps": [
+        "SO-BLR (Bengaluru): Head — Vikram Nair; groups SG-ENT (enterprise) and SG-MID (mid-market)",
+        "SO-BOM (Mumbai): Head — Sonal Mehta; group SG-ENT (BFSI focus)",
+        "SO-HYD (Hyderabad): Head — Charan Reddy; group SG-SMB (startups & SMB)",
+        "SO-DEL (Delhi NCR): Head — Neha Gupta; group SG-GOV (government & PSU)",
+        "Assign all Sales Groups to their parent Sales Offices via OVX8"
+      ],
+      "output": "4 sales offices and 5 sales groups across all cities",
+      "depends_on": ["SD-04"]
+    },
+    {
+      "id": "SD-06",
+      "step": 6,
+      "title": "Configure Sales Document Types",
+      "tcode": "VOV8",
+      "module": "SD",
+      "menu_path": "SPRO > SD > Sales > Sales Documents > Define Sales Document Types",
+      "description": "Define the sales document types NovaBridge will use for quotations, standard orders, and long-term service contracts.",
+      "sub_steps": [
+        "Copy standard order OR to ZOR (NovaBridge Standard Order) with custom number range 30000000–39999999",
+        "Configure QT (Quotation) for pre-sales pricing proposals — validity 30 days default",
+        "Create WK1 (Service Contract) for annual managed service agreements with enterprise clients",
+        "Set Delivery Type = LF, Billing Type = F2, Credit Check = automatic per NB-CCA"
+      ],
+      "output": "Order types ZOR, QT, and WK1 configured and ready for use",
+      "depends_on": ["SD-04"]
+    },
+    {
+      "id": "SD-07",
+      "step": 7,
+      "title": "Configure Billing Document Types & Output",
+      "tcode": "VOFA / VV11",
+      "module": "SD",
+      "menu_path": "SPRO > SD > Billing > Billing Documents > Define Billing Types",
+      "description": "Set up billing document types for customer invoices, credit memos, and pro-forma invoices, with PDF email output.",
+      "sub_steps": [
+        "F2 (Standard Invoice): FI posting active, account assignment group 01, number range 90000000–99999999",
+        "G2 (Credit Memo): For SLA penalty credits and billing adjustments — requires credit memo request (CR) as reference",
+        "F5 (Pro-Forma Invoice): No FI posting — used for export documentation and advance payment reference",
+        "VV11: Set output condition RD00 — email delivery of invoice PDF to customer bill-to party"
+      ],
+      "output": "Billing types F2, G2, F5 configured; invoice PDF emailed automatically on billing run",
+      "depends_on": ["SD-06"]
+    }
+  ]
+}

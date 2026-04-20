@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Enterprise Structure — NovaBridge{% endblock %}
+{% block breadcrumb %}Enterprise Structure{% endblock %}
+{% block page_title %}SAP Enterprise Structure{% endblock %}
+{% block page_subtitle %}Full organisational hierarchy — FI · MM · SD sub-organisations for NovaBridge Technologies Pvt. Ltd.{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🏢 Full Organisational Hierarchy</span>
+    <span class="card-badge badge-bdc">{{ org.company.id }}</span>
+  </div>
+  <!-- Visual hierarchy table -->
+  <table class="data-table">
+    <thead><tr><th>Level</th><th>Module</th><th>Object Type</th><th>ID</th><th>Name</th><th>Assigned To</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr style="background:#E3F2FD;">
+        <td>L1</td><td><span class="tag tag-fi">FI</span></td>
+        <td><b>Company (Group)</b></td>
+        <td><span class="code-tag">{{ org.company.id }}</span></td>
+        <td>{{ org.company.name }}</td><td>—</td>
+        <td style="font-size:12px;color:#546E7A;">{{ org.company.type }}</td>
+      </tr>
+      {% for cc in org.fi.company_codes %}
+      <tr>
+        <td>L2</td><td><span class="tag tag-fi">FI</span></td>
+        <td><b>Company Code</b></td>
+        <td><span class="code-tag">{{ cc.id }}</span></td>
+        <td>{{ cc.name }}</td>
+        <td><span class="code-tag">{{ org.company.id }}</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ cc.city }}, {{ cc.state }} · {{ cc.currency }}</td>
+      </tr>
+      {% endfor %}
+      {% for ba in org.fi.business_areas %}
+      <tr>
+        <td>L3</td><td><span class="tag tag-fi">FI</span></td>
+        <td>Business Area</td>
+        <td><span class="code-tag">{{ ba.id }}</span></td>
+        <td>{{ ba.name }}</td>
+        <td><span class="code-tag">NB01/NB02</span></td>
+        <td style="font-size:12px;color:#546E7A;">Cross-company P&amp;L segmentation</td>
+      </tr>
+      {% endfor %}
+      {% for plant in org.mm.plants %}
+      <tr style="background:#E8F5E9;">
+        <td>L2</td><td><span class="tag tag-mm">MM</span></td>
+        <td><b>Plant</b></td>
+        <td><span class="code-tag">{{ plant.id }}</span></td>
+        <td>{{ plant.name }}</td>
+        <td><span class="code-tag">{{ plant.company_code }}</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ plant.city }} · Valuation Area: {{ plant.valuation_area }}</td>
+      </tr>
+      {% endfor %}
+      {% for sl in org.mm.storage_locations %}
+      <tr>
+        <td>L3</td><td><span class="tag tag-mm">MM</span></td>
+        <td>Storage Location</td>
+        <td><span class="code-tag">{{ sl.id }}</span></td>
+        <td>{{ sl.name }}</td>
+        <td><span class="code-tag">{{ sl.plant }}</span></td>
+        <td style="font-size:12px;color:#546E7A;">WH: {{ sl.warehouse }}</td>
+      </tr>
+      {% endfor %}
+      <tr style="background:#E8F5E9;">
+        <td>L2</td><td><span class="tag tag-mm">MM</span></td>
+        <td><b>Purchasing Org</b></td>
+        <td><span class="code-tag">{{ org.mm.purchasing_org.id }}</span></td>
+        <td>{{ org.mm.purchasing_org.name }}</td>
+        <td><span class="code-tag">{{ org.mm.purchasing_org.company_code }}</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ org.mm.purchasing_org.type }}</td>
+      </tr>
+      {% for pg in org.mm.purchasing_groups %}
+      <tr>
+        <td>L3</td><td><span class="tag tag-mm">MM</span></td>
+        <td>Purchasing Group</td>
+        <td><span class="code-tag">{{ pg.id }}</span></td>
+        <td>{{ pg.name }}</td>
+        <td><span class="code-tag">{{ org.mm.purchasing_org.id }}</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ pg.responsible }}</td>
+      </tr>
+      {% endfor %}
+      {% for so in org.sd.sales_orgs %}
+      <tr style="background:#FFF3E0;">
+        <td>L2</td><td><span class="tag tag-sd">SD</span></td>
+        <td><b>Sales Organisation</b></td>
+        <td><span class="code-tag">{{ so.id }}</span></td>
+        <td>{{ so.name }}</td>
+        <td><span class="code-tag">{{ so.company_code }}</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ so.currency }} · CCA: {{ so.credit_control }}</td>
+      </tr>
+      {% endfor %}
+      {% for ch in org.sd.distribution_channels %}
+      <tr>
+        <td>L3</td><td><span class="tag tag-sd">SD</span></td>
+        <td>Distrib. Channel</td>
+        <td><span class="code-tag">{{ ch.id }}</span></td>
+        <td>{{ ch.name }}</td>
+        <td><span class="code-tag">NBSO</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ ch.description[:60] }}…</td>
+      </tr>
+      {% endfor %}
+      {% for div in org.sd.divisions %}
+      <tr>
+        <td>L3</td><td><span class="tag tag-sd">SD</span></td>
+        <td>Division</td>
+        <td><span class="code-tag">{{ div.id }}</span></td>
+        <td>{{ div.name }}</td>
+        <td><span class="code-tag">NBSO</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ div.description[:60] }}…</td>
+      </tr>
+      {% endfor %}
+      {% for sa in org.sd.sales_areas %}
+      <tr style="background:{% if sa.primary %}#FFF8E1{% else %}#FAFAFA{% endif %};">
+        <td>L4</td><td><span class="tag tag-sd">SD</span></td>
+        <td>Sales Area {% if sa.primary %}⭐{% endif %}</td>
+        <td><span class="code-tag" style="border-color:#FFB74D;color:#E65100;">{{ sa.id }}</span></td>
+        <td>{{ sa.sales_org }} × {{ sa.channel }} × {{ sa.division }}</td>
+        <td><span class="code-tag">{{ sa.sales_org }}</span></td>
+        <td style="font-size:12px;color:#546E7A;">{{ sa.description[:65] }}…</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Integration Summary -->
+<div class="card">
+  <div class="card-header"><span class="card-title">🔗 Key Cross-Module Assignments</span></div>
+  <table class="data-table">
+    <thead><tr><th>Assignment</th><th>Child Object</th><th>Parent Object</th><th>T-Code</th></tr></thead>
+    <tbody>
+      <tr><td>Company Code → Company</td><td><span class="code-tag">NB01, NB02</span></td><td><span class="code-tag">NBTG</span></td><td><span class="tcode-tag">OX16</span></td></tr>
+      <tr><td>Plant → Company Code</td><td><span class="code-tag">NB10, NB20</span></td><td><span class="code-tag">NB01</span></td><td><span class="tcode-tag">OX18</span></td></tr>
+      <tr><td>Purch. Org → Company Code</td><td><span class="code-tag">NBPO</span></td><td><span class="code-tag">NB01</span></td><td><span class="tcode-tag">OX01</span></td></tr>
+      <tr><td>Purch. Org → Plants</td><td><span class="code-tag">NBPO</span></td><td><span class="code-tag">NB10, NB20</span></td><td><span class="tcode-tag">OX17</span></td></tr>
+      <tr><td>Sales Org → Company Code</td><td><span class="code-tag">NBSO</span></td><td><span class="code-tag">NB01</span></td><td><span class="tcode-tag">OVX3</span></td></tr>
+      <tr><td>Credit Control → Sales Org</td><td><span class="code-tag">NB-CCA</span></td><td><span class="code-tag">NBSO</span></td><td><span class="tcode-tag">OVX8</span></td></tr>
+      <tr><td>CoA → Company Codes</td><td><span class="code-tag">NBCA</span></td><td><span class="code-tag">NB01, NB02</span></td><td><span class="tcode-tag">OB62</span></td></tr>
+      <tr><td>FY Variant → Company Codes</td><td><span class="code-tag">V3</span></td><td><span class="code-tag">NB01, NB02</span></td><td><span class="tcode-tag">OB37</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}BDC Analytics — NovaBridge{% endblock %}
+{% block breadcrumb %}SAP Business Data Cloud Analytics{% endblock %}
+{% block page_title %}SAP Business Data Cloud — Analytics Dashboard{% endblock %}
+{% block page_subtitle %}Unified procurement, sales &amp; financial KPIs · NovaBridge FY 2025–26{% endblock %}
+
+{% block content %}
+
+<!-- KPI Summary -->
+<div class="kpi-grid">
+  <div class="kpi-tile gold">
+    <div class="kpi-label">FY Revenue</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.total_revenue_cr }}" data-decimals="1">0</div>
+    <div class="kpi-unit">INR Crore</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">DSO (Days Sales Outstanding)</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.dso_days }}">0</div>
+    <div class="kpi-unit">Days</div>
+    <div class="kpi-sub">Target: &lt; 45 days</div>
+  </div>
+  <div class="kpi-tile green">
+    <div class="kpi-label">DPO (Days Payable)</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.dpo_days }}">0</div>
+    <div class="kpi-unit">Days</div>
+    <div class="kpi-sub">Healthy payable cycle</div>
+  </div>
+  <div class="kpi-tile navy">
+    <div class="kpi-label">PO Cycle Time (avg)</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.po_cycle_time_days }}" data-decimals="1">0</div>
+    <div class="kpi-unit">Days</div>
+    <div class="kpi-sub">PR issuance → PO sent</div>
+  </div>
+  <div class="kpi-tile red">
+    <div class="kpi-label">Blocked Invoices</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.blocked_invoices }}">0</div>
+    <div class="kpi-unit">Invoices</div>
+    <div class="kpi-sub">Pending AP review</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">Inventory Value</div>
+    <div class="kpi-value" data-target="{{ kpi.inventory_kpis.total_stock_value_cr }}" data-decimals="1">0</div>
+    <div class="kpi-unit">INR Crore</div>
+    <div class="kpi-sub">Across NB10 + NB20</div>
+  </div>
+</div>
+
+<!-- Revenue Chart -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">📈 Monthly Revenue Trend — FY 2025–26 vs. Target</span>
+    <span class="card-badge badge-bdc">SAP BDC · Data Storytelling</span>
+  </div>
+  <div class="chart-wrap" style="height:300px;">
+    <canvas id="revChart"></canvas>
+  </div>
+  <div style="margin-top:14px;padding:12px;background:#E3F2FD;border-radius:6px;font-size:13px;color:#0A2342;">
+    <b>📖 BDC Insight:</b> Q3 (Oct–Dec) showed the strongest growth, driven by year-end IT procurement budgets from enterprise clients. The Software Products division (SP) under-indexed in Q1-Q2 but recovered strongly in Q4. IT Services remains the primary revenue driver at 84% of total FY revenue.
+  </div>
+</div>
+
+<!-- Two charts row -->
+<div class="col-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">🧩 Revenue by Sales Channel</span></div>
+    <div class="chart-wrap"><canvas id="chanChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">🛒 Procurement Spend by Category</span></div>
+    <div class="chart-wrap"><canvas id="spendChartA"></canvas></div>
+  </div>
+</div>
+
+<!-- Vendor Scorecard -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🏆 Vendor Performance Scorecard</span>
+    <span class="card-badge badge-mm">MM · Purch Org NBPO</span>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Vendor</th><th>ID</th><th>Spend (₹ L)</th><th>On-Time %</th>
+        <th>Price Deviation</th><th>Invoices</th><th>Blocked</th><th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for v in kpi.vendor_performance %}
+    {% set score = ((v.on_time_pct / 100) * 60 + (1 - v.price_dev_pct / 5) * 40) | round(1) %}
+    <tr>
+      <td><b>{{ v.vendor }}</b></td>
+      <td><span class="code-tag">{{ v.id }}</span></td>
+      <td>{{ v.spend_l | int }}</td>
+      <td>
+        <span class="{% if v.on_time_pct >= 95 %}status-ok{% elif v.on_time_pct >= 88 %}status-warn{% else %}status-err{% endif %}">
+          {{ v.on_time_pct }}%
+        </span>
+      </td>
+      <td>
+        <span class="{% if v.price_dev_pct < 1 %}status-ok{% elif v.price_dev_pct < 2 %}status-warn{% else %}status-err{% endif %}">
+          ±{{ v.price_dev_pct }}%
+        </span>
+      </td>
+      <td>{{ v.invoices }}</td>
+      <td>{% if v.blocked > 0 %}<span class="status-err">{{ v.blocked }}</span>{% else %}<span class="status-ok">0</span>{% endif %}</td>
+      <td>
+        <span style="font-weight:700;color:{% if score >= 85 %}#2E7D32{% elif score >= 70 %}#F9A825{% else %}#C62828{% endif %};">
+          {{ score }}
+        </span>
+        <div class="score-bar" style="width:{{ score * 0.6 }}px;background:{% if score >= 85 %}#2E7D32{% elif score >= 70 %}#F9A825{% else %}#C62828{% endif %};"></div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Top Customers -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">👥 Top Customers — FY Revenue &amp; Credit Status</span>
+    <span class="card-badge badge-sd">SD · Sales Org NBSO</span>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr><th>Customer</th><th>ID</th><th>Sales Area</th><th>Revenue (₹ Cr)</th><th>Outstanding (₹ Cr)</th><th>Credit Limit (₹ Cr)</th><th>Credit Util %</th><th>Open Orders</th></tr>
+    </thead>
+    <tbody>
+    {% for c in kpi.top_customers %}
+    {% set util = ((c.outstanding_cr / c.credit_limit_cr) * 100) | round(1) %}
+    <tr>
+      <td><b>{{ c.name }}</b></td>
+      <td><span class="code-tag">{{ c.id }}</span></td>
+      <td><span style="font-size:11px;color:#546E7A;">{{ c.sales_area }}</span></td>
+      <td><b>{{ c.revenue_cr }}</b></td>
+      <td>{{ c.outstanding_cr }}</td>
+      <td>{{ c.credit_limit_cr }}</td>
+      <td>
+        <span class="{% if util > 75 %}status-warn{% elif util > 90 %}status-err{% else %}status-ok{% endif %}">
+          {{ util }}%
+        </span>
+      </td>
+      <td>{{ c.open_orders }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Inventory KPIs -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">📦 Inventory Analytics — Storage Location Utilisation</span>
+    <span class="card-badge badge-mm">MM · Plant NB10 + NB20</span>
+  </div>
+  <div class="col-3">
+    {% for loc_id, loc_data in kpi.inventory_kpis.storage_locations.items() %}
+    <div style="padding:16px;border:1px solid #BBDEFB;border-radius:8px;background:#F5F9FF;text-align:center;">
+      <div style="font-size:14px;font-weight:700;color:#0A2342;margin-bottom:4px;">{{ loc_id }}</div>
+      <div style="font-size:28px;font-weight:900;color:{% if loc_data.utilisation_pct > 80 %}#C62828{% elif loc_data.utilisation_pct > 60 %}#F9A825{% else %}#2E7D32{% endif %};">
+        {{ loc_data.utilisation_pct }}%
+      </div>
+      <div style="font-size:12px;color:#546E7A;">Storage Utilisation</div>
+      <div class="progress-bar-wrap" style="margin:8px 0;">
+        <div class="progress-bar" style="width:{{ loc_data.utilisation_pct }}%;background:{% if loc_data.utilisation_pct > 80 %}#C62828{% elif loc_data.utilisation_pct > 60 %}#F9A825{% else %}#2E7D32{% endif %};"></div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:#0A2342;">₹ {{ loc_data.stock_value_l }} L stock value</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div style="margin-top:14px;display:flex;gap:20px;font-size:13px;">
+    <div>📊 Slow-Moving Stock: <b class="status-warn">{{ kpi.inventory_kpis.slow_moving_pct }}%</b> of total</div>
+    <div>⏱️ Avg GR Cycle: <b class="status-ok">{{ kpi.inventory_kpis.avg_gr_cycle_days }} days</b></div>
+    <div>⚠️ Stockout Risks: <b class="status-err">{{ kpi.inventory_kpis.stockout_risks }} materials</b></div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const kpi = {{ kpi | tojson }};
+buildRevenueChart("revChart", kpi.revenue_monthly);
+buildDoughnut("chanChart", kpi.revenue_by_channel.labels, kpi.revenue_by_channel.values, kpi.revenue_by_channel.colors);
+buildDoughnut("spendChartA", kpi.spend_by_category.labels, kpi.spend_by_category.values, kpi.spend_by_category.colors);
+</script>
+{% endblock %}

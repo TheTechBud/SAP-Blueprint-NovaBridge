@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}SAP Blueprint — NovaBridge{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ── Topbar ─────────────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo-badge">SAP</div>
+    <div class="topbar-title">
+      <span class="company-name">NovaBridge Technologies</span>
+      <span class="system-tag">S/4HANA 2023 · Blueprint Viewer</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="env-badge">SANDBOX</span>
+    <span class="user-info">👤 KIIT Student · Capstone 2026</span>
+  </div>
+</header>
+
+<!-- ── Sidebar ────────────────────────────────────────────────────────────── -->
+<nav class="sidebar">
+  <div class="nav-section-label">Navigation</div>
+
+  <a href="{{ url_for('index') }}"
+     class="nav-item {% if request.endpoint == 'index' %}active{% endif %}">
+    <span class="nav-icon">🏠</span> Dashboard
+  </a>
+
+  <a href="{{ url_for('org_structure') }}"
+     class="nav-item {% if request.endpoint == 'org_structure' %}active{% endif %}">
+    <span class="nav-icon">🏢</span> Enterprise Structure
+  </a>
+
+  <div class="nav-section-label">Modules</div>
+
+  <a href="{{ url_for('fi_module') }}"
+     class="nav-item {% if request.endpoint == 'fi_module' %}active{% endif %}">
+    <span class="nav-icon fi-dot">●</span> FI — Financial Accounting
+  </a>
+
+  <a href="{{ url_for('mm_module') }}"
+     class="nav-item {% if request.endpoint == 'mm_module' %}active{% endif %}">
+    <span class="nav-icon mm-dot">●</span> MM — Materials Mgmt
+  </a>
+
+  <a href="{{ url_for('sd_module') }}"
+     class="nav-item {% if request.endpoint == 'sd_module' %}active{% endif %}">
+    <span class="nav-icon sd-dot">●</span> SD — Sales & Distribution
+  </a>
+
+  <div class="nav-section-label">Configuration</div>
+
+  <a href="{{ url_for('spro_tracker') }}"
+     class="nav-item {% if request.endpoint == 'spro_tracker' %}active{% endif %}">
+    <span class="nav-icon">⚙️</span> SPRO Tracker
+  </a>
+
+  <a href="{{ url_for('master_data') }}"
+     class="nav-item {% if request.endpoint == 'master_data' %}active{% endif %}">
+    <span class="nav-icon">🗃️</span> Master Data
+  </a>
+
+  <a href="{{ url_for('analytics') }}"
+     class="nav-item {% if request.endpoint == 'analytics' %}active{% endif %}">
+    <span class="nav-icon">📊</span> BDC Analytics
+  </a>
+
+  <div class="nav-section-label">Info</div>
+  <div class="sidebar-info">
+    <div class="info-line">Company: <b>NBTG</b></div>
+    <div class="info-line">Codes: <b>NB01 · NB02</b></div>
+    <div class="info-line">FY: <b>V3 (Apr–Mar)</b></div>
+    <div class="info-line">Currency: <b>INR</b></div>
+  </div>
+</nav>
+
+<!-- ── Main Content ───────────────────────────────────────────────────────── -->
+<main class="main-content">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <span>NovaBridge</span>
+    <span class="bc-sep">›</span>
+    <span>{% block breadcrumb %}Dashboard{% endblock %}</span>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+      <p class="page-subtitle">{% block page_subtitle %}{% endblock %}</p>
+    </div>
+    <div class="page-header-right">{% block header_actions %}{% endblock %}</div>
+  </div>
+
+  {% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

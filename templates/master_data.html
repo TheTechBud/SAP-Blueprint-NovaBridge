@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Master Data — NovaBridge{% endblock %}
+{% block breadcrumb %}Master Data Objects{% endblock %}
+{% block page_title %}Master Data — Setup Overview{% endblock %}
+{% block page_subtitle %}Core master data objects across FI, MM, and SD with creation T-codes and key fields{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">🗃️ Master Data Objects Reference</span>
+    <span class="card-badge badge-bdc">All Modules</span>
+  </div>
+  <p style="font-size:13px;color:#546E7A;margin-bottom:16px;">
+    Master data is the permanent reference data that drives all transactional processing in SAP.
+    Unlike configuration (done once by consultants), master data is created and maintained by
+    business users on an ongoing basis. Every transaction — a purchase order, a sales order,
+    a GL posting — references one or more master data records.
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr><th>Master Data Object</th><th>Module</th><th>Create T-Code</th><th>Change T-Code</th><th>Key Fields</th><th>Maintained By</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>GL Account Master</b></td>
+        <td><span class="tag tag-fi">FI</span></td>
+        <td><span class="tcode-tag">FS00</span></td>
+        <td><span class="tcode-tag">FS00</span></td>
+        <td style="font-size:12px;">Account No., Group, Currency, Tax Cat., Reconciliation acct</td>
+        <td>Finance Team</td>
+      </tr>
+      <tr>
+        <td><b>Vendor Master</b></td>
+        <td><span class="tag tag-fi">FI</span> <span class="tag tag-mm">MM</span></td>
+        <td><span class="tcode-tag">XK01</span></td>
+        <td><span class="tcode-tag">XK02</span></td>
+        <td style="font-size:12px;">Vendor No., Purch Org data, Payment Terms, Bank Details, GSTIN</td>
+        <td>A/P + Purchasing (shared)</td>
+      </tr>
+      <tr>
+        <td><b>Customer Master</b></td>
+        <td><span class="tag tag-fi">FI</span> <span class="tag tag-sd">SD</span></td>
+        <td><span class="tcode-tag">XD01</span></td>
+        <td><span class="tcode-tag">XD02</span></td>
+        <td style="font-size:12px;">Customer No., Sales Area, Credit Limit, Payment Terms, Incoterms</td>
+        <td>A/R + Sales (shared)</td>
+      </tr>
+      <tr>
+        <td><b>Material Master</b></td>
+        <td><span class="tag tag-mm">MM</span> <span class="tag tag-sd">SD</span></td>
+        <td><span class="tcode-tag">MM01</span></td>
+        <td><span class="tcode-tag">MM02</span></td>
+        <td style="font-size:12px;">Material No., Type, MRP Type, Valuation Class, SD views, Plant data</td>
+        <td>Multiple (per view)</td>
+      </tr>
+      <tr>
+        <td><b>Purchasing Info Record</b></td>
+        <td><span class="tag tag-mm">MM</span></td>
+        <td><span class="tcode-tag">ME11</span></td>
+        <td><span class="tcode-tag">ME12</span></td>
+        <td style="font-size:12px;">Material + Vendor + Purch Org, Net Price, Validity period, Conditions</td>
+        <td>Purchasing Team</td>
+      </tr>
+      <tr>
+        <td><b>Source List</b></td>
+        <td><span class="tag tag-mm">MM</span></td>
+        <td><span class="tcode-tag">ME01</span></td>
+        <td><span class="tcode-tag">ME01</span></td>
+        <td style="font-size:12px;">Material, Plant, Preferred Vendor, Purch Org, Fixed source flag</td>
+        <td>Purchasing Team</td>
+      </tr>
+      <tr>
+        <td><b>Pricing Condition Records</b></td>
+        <td><span class="tag tag-sd">SD</span></td>
+        <td><span class="tcode-tag">VK11</span></td>
+        <td><span class="tcode-tag">VK12</span></td>
+        <td style="font-size:12px;">Sales Area, Customer, Material, Condition Type, Rate, Validity</td>
+        <td>Pricing / Sales Team</td>
+      </tr>
+      <tr>
+        <td><b>Customer-Material Info</b></td>
+        <td><span class="tag tag-sd">SD</span></td>
+        <td><span class="tcode-tag">VD51</span></td>
+        <td><span class="tcode-tag">VD52</span></td>
+        <td style="font-size:12px;">Customer-specific material description, rounding profile, delivery data</td>
+        <td>Sales Admin</td>
+      </tr>
+      <tr>
+        <td><b>Output Condition Records</b></td>
+        <td><span class="tag tag-sd">SD</span></td>
+        <td><span class="tcode-tag">VV11</span></td>
+        <td><span class="tcode-tag">VV12</span></td>
+        <td style="font-size:12px;">Output type, Partner function, Medium (email/print/EDI), Language</td>
+        <td>Sales Admin</td>
+      </tr>
+      <tr>
+        <td><b>Cost Centre Master</b></td>
+        <td><span class="tag tag-fi">CO</span></td>
+        <td><span class="tcode-tag">KS01</span></td>
+        <td><span class="tcode-tag">KS02</span></td>
+        <td style="font-size:12px;">Cost Centre, Company Code, Controlling Area, Hierarchy, Manager</td>
+        <td>Finance / Controlling</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Sample master data values -->
+<div class="col-2">
+  <div class="card">
+    <div class="card-header"><span class="card-title">📋 Sample Vendor Master Data</span></div>
+    <table class="data-table">
+      <thead><tr><th>Field</th><th>Sample Value</th></tr></thead>
+      <tbody>
+        <tr><td>Vendor Number</td><td><span class="code-tag">V10001</span></td></tr>
+        <tr><td>Name</td><td>Dell India Limited</td></tr>
+        <tr><td>Purch. Organisation</td><td><span class="code-tag">NBPO</span></td></tr>
+        <tr><td>Reconciliation Account</td><td><span class="code-tag">160000</span> (A/P Domestic)</td></tr>
+        <tr><td>Payment Terms</td><td>NET30 (30 days net)</td></tr>
+        <tr><td>Payment Method</td><td>T (RTGS/NEFT Transfer)</td></tr>
+        <tr><td>GSTIN</td><td>07AABCD1234F1Z5</td></tr>
+        <tr><td>Bank Key</td><td>HDFC Delhi — A/c XXXX1234</td></tr>
+        <tr><td>Currency</td><td>INR</td></tr>
+        <tr><td>Incoterms</td><td>CIF Mumbai</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">📋 Sample Customer Master Data</span></div>
+    <table class="data-table">
+      <thead><tr><th>Field</th><th>Sample Value</th></tr></thead>
+      <tbody>
+        <tr><td>Customer Number</td><td><span class="code-tag">C10001</span></td></tr>
+        <tr><td>Name</td><td>HDFC Bank Limited</td></tr>
+        <tr><td>Sales Area</td><td><span class="code-tag">NBSO/DC/IT</span></td></tr>
+        <tr><td>Reconciliation Account</td><td><span class="code-tag">110000</span> (A/R Domestic)</td></tr>
+        <tr><td>Payment Terms</td><td>NET45 (45 days net)</td></tr>
+        <tr><td>Incoterms</td><td>CPT Bengaluru</td></tr>
+        <tr><td>Credit Control Area</td><td><span class="code-tag">NB-CCA</span></td></tr>
+        <tr><td>Credit Limit</td><td>INR 10,00,00,000 (₹100 Cr)</td></tr>
+        <tr><td>Sales Office</td><td><span class="code-tag">SO-BLR</span></td></tr>
+        <tr><td>Sales Group</td><td><span class="code-tag">SG-ENT</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Stats from KPI -->
+<div class="kpi-grid" style="margin-top:0;">
+  <div class="kpi-tile">
+    <div class="kpi-label">Total Vendors</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.total_vendors }}">0</div>
+    <div class="kpi-sub">{{ kpi.summary.active_vendors }} Active</div>
+  </div>
+  <div class="kpi-tile green">
+    <div class="kpi-label">Total Customers</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.total_customers }}">0</div>
+    <div class="kpi-sub">{{ kpi.summary.active_customers }} Active</div>
+  </div>
+  <div class="kpi-tile navy">
+    <div class="kpi-label">Open POs</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.open_orders }}">0</div>
+    <div class="kpi-sub">Pending delivery</div>
+  </div>
+  <div class="kpi-tile red">
+    <div class="kpi-label">Pending Invoices</div>
+    <div class="kpi-value" data-target="{{ kpi.summary.pending_invoices }}">0</div>
+    <div class="kpi-sub">Awaiting MIRO posting</div>
+  </div>
+</div>
+
+{% endblock %}
